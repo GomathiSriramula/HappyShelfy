@@ -1,6 +1,24 @@
 import { InventoryItem } from '../services/api';
 import { Pencil, Trash2 } from 'lucide-react';
 
+const getCategoryColor = (category: string): string => {
+  const colors: Record<string, string> = {
+    'Food': 'bg-amber-100 text-amber-700 border-amber-200',
+    'Beverages': 'bg-blue-100 text-blue-700 border-blue-200',
+    'Dairy': 'bg-cyan-100 text-cyan-700 border-cyan-200',
+    'Meat': 'bg-red-100 text-red-700 border-red-200',
+    'Produce': 'bg-green-100 text-green-700 border-green-200',
+    'Bakery': 'bg-orange-100 text-orange-700 border-orange-200',
+    'Frozen': 'bg-sky-100 text-sky-700 border-sky-200',
+    'Snacks': 'bg-yellow-100 text-yellow-700 border-yellow-200',
+    'Cleaning': 'bg-purple-100 text-purple-700 border-purple-200',
+    'Personal Care': 'bg-pink-100 text-pink-700 border-pink-200',
+    'Supplies': 'bg-slate-100 text-slate-700 border-slate-200',
+    'Other': 'bg-gray-100 text-gray-700 border-gray-200',
+  };
+  return colors[category] || 'bg-gray-100 text-gray-700 border-gray-200';
+};
+
 interface InventoryTableProps {
   items: InventoryItem[];
   onEdit: (item: InventoryItem) => void;
@@ -80,7 +98,9 @@ export const InventoryTable = ({ items, onEdit, onDelete }: InventoryTableProps)
                 <div className="text-sm font-medium text-gray-900">{item.name}</div>
               </td>
               <td className="px-6 py-4 whitespace-nowrap">
-                <div className="text-sm text-gray-600">{item.category}</div>
+                <span className={`px-2.5 py-1 inline-flex text-xs font-medium rounded-full border ${getCategoryColor(item.category)}`}>
+                  {item.category}
+                </span>
               </td>
               <td className="px-6 py-4 whitespace-nowrap">
                 <div className="text-sm text-gray-900">{item.quantity}</div>

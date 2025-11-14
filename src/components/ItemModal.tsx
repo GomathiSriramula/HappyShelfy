@@ -2,6 +2,21 @@ import { useState, useEffect } from 'react';
 import { InventoryItem } from '../services/api';
 import { X } from 'lucide-react';
 
+const CATEGORIES = [
+  'Food',
+  'Beverages',
+  'Dairy',
+  'Meat',
+  'Produce',
+  'Bakery',
+  'Frozen',
+  'Snacks',
+  'Cleaning',
+  'Personal Care',
+  'Supplies',
+  'Other',
+];
+
 interface ItemModalProps {
   item: InventoryItem | null;
   onSave: (item: Partial<InventoryItem>) => Promise<void>;
@@ -90,13 +105,19 @@ export const ItemModal = ({ item, onSave, onClose }: ItemModalProps) => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Category *
             </label>
-            <input
-              type="text"
+            <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none bg-white"
               required
-            />
+            >
+              <option value="">Select a category</option>
+              {CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
